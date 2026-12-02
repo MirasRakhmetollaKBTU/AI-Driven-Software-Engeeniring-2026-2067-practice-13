@@ -361,3 +361,30 @@ describe('immutability (AC5)', () => {
     expect(JSON.stringify(input.bookings)).toBe(before);
   });
 });
+
+
+test('rejects 121-minute booking without modifying existing bookings', () => {
+  const bookings = [
+    { start: 900, end: 960 },
+  ];
+
+  const originalBookings = bookings.map(b => ({ ...b }));
+
+  const result = validateBooking({
+    now: 615,
+    start: 960,
+    end: 1081,
+    blocked: false,
+    bookings,
+  });
+
+  expect(result.ok).toBe(false);
+
+  if (!result.ok) {
+    expect(result.reasons).toContain(
+      'Requested duration is 121 minutes. Maximum allowed duration is 120 minutes.'
+    );
+  }
+
+  expect(bookings).toEqual(originalBookings);
+});
