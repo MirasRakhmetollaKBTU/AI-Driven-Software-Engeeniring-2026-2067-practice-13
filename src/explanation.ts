@@ -55,7 +55,7 @@ export function validateExplanationInput(value: unknown): asserts value is Expla
 function reasonCode(reason: string): ReasonCode {
   if (reason.startsWith('Times must satisfy')) return 'INVALID_TIME';
   if (reason.startsWith('Start time must be after')) return 'PAST_TIME';
-  if (reason.startsWith('Booking duration cannot exceed')) return 'TOO_LONG';
+  if (reason.startsWith('Booking duration cannot exceed')|| reason.startsWith('Requested duration is')) return 'TOO_LONG';
   if (reason.startsWith('This room is currently blocked')) return 'BLOCKED';
   if (reason.startsWith('Overlaps with existing booking')) return 'OVERLAP';
   throw new Error('Unknown booking reason; use the confirmed status above.');

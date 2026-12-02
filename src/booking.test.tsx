@@ -171,8 +171,10 @@ describe('validateBooking: result object and failure reasons', () => {
     expect(result.ok).toBe(false);
     if (!result.ok) {
       expect(result.reasons).toEqual(
-        expect.arrayContaining(['Booking duration cannot exceed 120 minutes.'])
-      );
+  expect.arrayContaining([
+    'Requested duration is 121 minutes. Maximum allowed duration is 120 minutes.'
+  ])
+);
     }
   });
 
@@ -269,7 +271,7 @@ describe('regression: named scenarios tied to AC1–AC6', () => {
     expect(result.ok).toBe(false);
     if (!result.ok) {
       expect(result.reasons).toEqual(
-        expect.arrayContaining(['Booking duration cannot exceed 120 minutes.'])
+        expect.arrayContaining(['Requested duration is 121 minutes. Maximum allowed duration is 120 minutes.'])
       );
     }
   });

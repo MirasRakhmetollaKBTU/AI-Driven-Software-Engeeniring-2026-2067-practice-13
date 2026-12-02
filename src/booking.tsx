@@ -40,9 +40,9 @@ export function validateBooking({
   }
 
   // AC2: max 120 minutes
-  if (end > start && end - start > 120) {
-    reasons.push('Booking duration cannot exceed 120 minutes.');
-  }
+if (end > start && end - start > 120) {
+  reasons.push(`Requested duration is ${end - start} minutes. Maximum allowed duration is 120 minutes.`);
+}
 
   // AC3: blocked room
   if (blocked) {
