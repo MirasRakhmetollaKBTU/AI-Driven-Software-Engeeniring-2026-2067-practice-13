@@ -1,3 +1,48 @@
+# Smart Campus — Practice #13
+
+## Team Workflow and Collaboration
+
+This project continues the Smart Campus Room Availability
+Checker from previous practices.
+
+The objective of Practice #13 is to improve validation
+feedback for requests exceeding 120 minutes without
+changing booking decisions or existing booking data.
+
+## Setup
+
+npm ci
+
+## Development
+
+npm run dev
+
+## Automated checks
+
+npm test
+npm run lint
+npm run typecheck
+npm run build
+
+## Production preview
+
+npm run preview
+
+## Baseline results
+
+- Test files: 2 passed
+- Automated tests: 76/76 passed
+- Production build: passed
+- Initial branch: main
+- Initial commit: 595c96f58a9ed07a43cd1a704602ba6151a42084
+
+## Known limitations
+
+- npm audit reported 25 dependency vulnerabilities.
+- TypeScript compatibility warning during lint.
+- Outdated Browserslist database warning.
+- Dependency upgrades are outside the scope of this practice.
+
 # Practice Work 11 - Smart Campus explanations
 
 ## Current stage: Task 03 implemented
